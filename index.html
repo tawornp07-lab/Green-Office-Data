@@ -1073,7 +1073,6 @@ function playCartoonChatter(s){
 var _speakTmr=null, _speakFbTmr=null;
 function speakFireStep(s){
   if(!FG.voice) return;
-  playStepChime(s);
   clearTimeout(_speakTmr); clearTimeout(_speakFbTmr);
   var lines=['','ขั้นตอนที่ 1 ดึง ดึงสลักนิรภัยออกจากหัวถัง','ขั้นตอนที่ 2 ปลด ปลดสายฉีดเล็งไปที่ฐานไฟ','ขั้นตอนที่ 3 กด กดคันบีบด้านบนให้สุด','ขั้นตอนที่ 4 ส่าย ส่ายปลายสายไปมาจนไฟดับสนิท'];
   var txt=lines[s]||'';
@@ -1110,7 +1109,7 @@ function speakFireStep(s){
     var fellBack=false;
     var doFb=function(){ if(!fellBack){ fellBack=true; fallbackLocal(); } };
     a.onerror=doFb;
-    a.src='https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=th&q='+encodeURIComponent(txt);
+    a.src='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=th&q='+encodeURIComponent(txt);
     a.preservesPitch=false; a.mozPreservesPitch=false; a.webkitPreservesPitch=false;
     a.playbackRate=1.24;
     var p=a.play();

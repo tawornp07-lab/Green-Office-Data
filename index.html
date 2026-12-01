@@ -1005,6 +1005,19 @@ function playStepChime(s){
     });
   }catch(e){}
 }
+var _fgTts=null;
+function getFgAudio(){
+  if(!_fgTts){
+    _fgTts=document.createElement('audio');
+    _fgTts.setAttribute('playsinline','');
+    _fgTts.setAttribute('referrerpolicy','no-referrer');
+  }
+  return _fgTts;
+}
+function stopFireAudio(){
+  try{ if(_fgTts){ _fgTts.pause(); } }catch(e){}
+  try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+}
 function toggleFireGuide(){
   var b=document.getElementById('fmGuideBody'), a=document.getElementById('fmGuideArr');
   b.classList.toggle('hidden');
@@ -1016,7 +1029,7 @@ function toggleFireGuide(){
     unlockFireAudio();
     FG.elapsed=(FG.step-1)*4000; setFireGuideStep(FG.step,true); startFireGuideLoop();
   }
-  else { clearInterval(FG.timer); FG.timer=null; if(window.speechSynthesis) window.speechSynthesis.cancel(); }
+  else { clearInterval(FG.timer); FG.timer=null; stopFireAudio(); }
 }
 function toggleFireGuideAuto(){
   FG.auto=!FG.auto;
@@ -1027,23 +1040,82 @@ function toggleFireVoice(){
   FG.voice=!FG.voice;
   document.getElementById('vdoVoiceBtn').textContent=FG.voice?'🔊':'🔇';
   if(FG.voice){ unlockFireAudio(); speakFireStep(FG.step); }
-  else if(window.speechSynthesis) window.speechSynthesis.cancel();
+  else stopFireAudio();
 }
+var _fgVoices=[];
+if(window.speechSynthesis){
+  try{
+    _fgVoices=window.speechSynthesis.getVoices()||[];
+    window.speechSynthesis.onvoiceschanged=function(){ try{_fgVoices=window.speechSynthesis.getVoices()||[];}catch(e){} };
+  }catch(e){}
+}
+function playCartoonChatter(s){
+  if(!FG.voice) return;
+  try{
+    unlockFireAudio();
+    if(!_fgCtx) return;
+    var pat=[[440,560,660,520,700],[480,620,540,720,660],[520,680,760,600,820],[560,720,640,800,880]][(s-1)%4]||[440,560,660,520];
+    pat.forEach(function(f,i){
+      var osc=_fgCtx.createOscillator(), flt=_fgCtx.createBiquadFilter(), g=_fgCtx.createGain();
+      var t=_fgCtx.currentTime + i*0.095;
+      osc.type='triangle';
+      osc.frequency.setValueAtTime(f*0.92,t);
+      osc.frequency.exponentialRampToValueAtTime(f*1.12,t+0.05);
+      flt.type='bandpass'; flt.frequency.setValueAtTime(1100,t); flt.Q.setValueAtTime(2.2,t);
+      g.gain.setValueAtTime(0.001,t);
+      g.gain.exponentialRampToValueAtTime(0.16,t+0.015);
+      g.gain.exponentialRampToValueAtTime(0.001,t+0.085);
+      osc.connect(flt); flt.connect(g); g.connect(_fgCtx.destination);
+      osc.start(t); osc.stop(t+0.09);
+    });
+  }catch(e){}
+}
+var _speakTmr=null, _speakFbTmr=null;
 function speakFireStep(s){
   if(!FG.voice) return;
   playStepChime(s);
-  if(!window.speechSynthesis) return;
+  clearTimeout(_speakTmr); clearTimeout(_speakFbTmr);
+  var lines=['','ขั้นตอนที่ 1 ดึง ดึงสลักนิรภัยออกจากหัวถัง','ขั้นตอนที่ 2 ปลด ปลดสายฉีดเล็งไปที่ฐานไฟ','ขั้นตอนที่ 3 กด กดคันบีบด้านบนให้สุด','ขั้นตอนที่ 4 ส่าย ส่ายปลายสายไปมาจนไฟดับสนิท'];
+  var txt=lines[s]||'';
+  var fallbackLocal=function(){
+    if(!FG.voice) return;
+    if(!window.speechSynthesis || typeof SpeechSynthesisUtterance==='undefined'){
+      playCartoonChatter(s); return;
+    }
+    try{
+      var ss=window.speechSynthesis;
+      var needDelay=(ss.speaking||ss.pending);
+      if(needDelay) ss.cancel();
+      if(ss.paused) ss.resume();
+      var runSpeak=function(){
+        if(!FG.voice) return;
+        var u=new SpeechSynthesisUtterance(txt);
+        var voices=_fgVoices.length?_fgVoices:(ss.getVoices()||[]);
+        var th=voices.filter(function(v){return (v.lang||'').toLowerCase().indexOf('th')===0;})[0];
+        if(th) u.voice=th;
+        u.lang='th-TH'; u.pitch=1.65; u.rate=1.06; u.volume=1.0;
+        var started=false;
+        u.onstart=function(){ started=true; clearTimeout(_speakFbTmr); };
+        u.onerror=function(){ clearTimeout(_speakFbTmr); playCartoonChatter(s); };
+        _speakFbTmr=setTimeout(function(){ if(!started && FG.voice) playCartoonChatter(s); }, 450);
+        ss.speak(u);
+      };
+      if(needDelay) _speakTmr=setTimeout(runSpeak, 70);
+      else runSpeak();
+    }catch(e){ playCartoonChatter(s); }
+  };
   try{
-    window.speechSynthesis.cancel();
-    if(window.speechSynthesis.paused) window.speechSynthesis.resume();
-    var lines=['','ขั้นตอนที่ 1 ดึง ดึงสลักนิรภัยออกจากหัวถัง','ขั้นตอนที่ 2 ปลด ปลดสายฉีดเล็งไปที่ฐานไฟ','ขั้นตอนที่ 3 กด กดคันบีบด้านบนให้สุด','ขั้นตอนที่ 4 ส่าย ส่ายปลายสายไปมาจนไฟดับสนิท'];
-    var u=new SpeechSynthesisUtterance(lines[s]);
-    var voices=window.speechSynthesis.getVoices()||[];
-    var th=voices.filter(function(v){return (v.lang||'').toLowerCase().indexOf('th')===0;})[0];
-    if(th) u.voice=th;
-    u.lang='th-TH'; u.rate=1.0; u.volume=1.0;
-    window.speechSynthesis.speak(u);
-  }catch(e){}
+    var a=getFgAudio();
+    a.pause();
+    var fellBack=false;
+    var doFb=function(){ if(!fellBack){ fellBack=true; fallbackLocal(); } };
+    a.onerror=doFb;
+    a.src='https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=th&q='+encodeURIComponent(txt);
+    a.preservesPitch=false; a.mozPreservesPitch=false; a.webkitPreservesPitch=false;
+    a.playbackRate=1.24;
+    var p=a.play();
+    if(p && p.catch) p.catch(doFb);
+  }catch(e){ fallbackLocal(); }
 }
 function seekFireVideo(ev){
   var rect=ev.currentTarget.getBoundingClientRect();

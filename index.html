@@ -227,7 +227,7 @@
           <h2>สวัสดีครับ 👋</h2>
           <p>เลือกรายการตรวจด้านล่าง เพื่อบันทึกผลแบบไร้กระดาษ</p>
         </div>
-        <div class="hero-art" id="homeHeroArt" aria-hidden="true" style="width:104px;height:106px;background:none;border-radius:0;overflow:visible"></div>
+        <div class="hero-art" id="homeHeroArt" aria-hidden="true" style="width:116px;height:116px;flex:none;background:none;border-radius:0;overflow:visible"></div>
       </div>
     </div>
     <div class="forms" id="formCards"></div>
@@ -580,7 +580,7 @@ function boot(){
     activeForms.forEach(function(f){
       if(f.id==='F543'){
         h+='<div class="fcard active" style="position:relative;overflow:hidden" onclick="openF543()">'+
-           '<div class="fcard-head" style="padding-right:92px">'+
+           '<div class="fcard-head" style="padding-right:108px;min-height:86px;margin-bottom:16px">'+
              '<div class="ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>'+
              '<div class="grow">'+
                '<div class="fcard-tag">แบบฟอร์ม 5.4 (3)</div>'+
@@ -588,13 +588,7 @@ function boot(){
                '<div class="d">บันทึกผลการตรวจสอบประจำเดือน</div>'+
              '</div>'+
            '</div>'+
-           '<div style="position:absolute;right:6px;top:8px;width:106px;height:106px;pointer-events:none">'+homeHeroImg('search')+'</div>'+
-           '<div class="pest-chips" style="padding-right:84px">'+
-             '<span class="pest-chip">นก</span>'+
-             '<span class="pest-chip">หนู</span>'+
-             '<span class="pest-chip">แมลงสาบ</span>'+
-             '<span class="pest-chip">ยุง</span>'+
-           '</div>'+
+           '<div style="position:absolute;right:6px;top:6px;width:112px;height:112px;pointer-events:none">'+homeHeroImg('search')+'</div>'+
            '<div class="fcard-cta">แตะเพื่อเริ่มตรวจเช็ค ➜</div>'+
            '</div>';
       } else {
@@ -605,7 +599,7 @@ function boot(){
       }
     });
     h+='<div class="fcard active" style="position:relative;overflow:hidden;border-color:#fecaca;background:linear-gradient(180deg,#fff 0%,#fef2f2 100%)" onclick="openFireMobile()">'+
-       '<div class="fcard-head" style="padding-right:92px">'+
+       '<div class="fcard-head" style="padding-right:108px;min-height:86px;margin-bottom:16px">'+
          '<div class="ic" style="background:linear-gradient(135deg,#fee2e2,#fecaca);color:#b91c1c;font-size:30px">🧯</div>'+
          '<div class="grow">'+
            '<div class="fcard-tag" style="background:#fee2e2;color:#b91c1c">ความปลอดภัย</div>'+
@@ -613,7 +607,7 @@ function boot(){
            '<div class="d">สแกน QR หรือเลือกถังเพื่อตรวจเช็ครายเดือน</div>'+
          '</div>'+
        '</div>'+
-       '<div style="position:absolute;right:6px;top:8px;width:106px;height:106px;pointer-events:none">'+homeHeroImg('fire')+'</div>'+
+       '<div style="position:absolute;right:6px;top:6px;width:112px;height:112px;pointer-events:none">'+homeHeroImg('fire')+'</div>'+
        '<div class="fcard-cta">แตะเพื่อเริ่มตรวจเช็ค ➜</div>'+
        '</div>';
     document.getElementById('formCards').innerHTML=h;
@@ -982,12 +976,46 @@ function renderVdoFallbackSvg(s){
     : '<ellipse cx="60" cy="74" rx="5.5" ry="6.8" fill="#0f172a"/><circle cx="62" cy="71" r="2.2" fill="#fff"/><ellipse cx="87" cy="74" rx="5.5" ry="6.8" fill="#0f172a"/><circle cx="89" cy="71" r="2.2" fill="#fff"/><path d="M65 85Q74 87 83 85Q81 95 74 95Q66 95 65 85Z" fill="#991b1b" stroke="#0f172a" stroke-width="1.8"/><ellipse cx="74" cy="92.5" rx="4.2" ry="2.2" fill="#fb7185"/>';
   fb.innerHTML='<svg viewBox="0 0 245 168" width="100%" style="max-width:300px"><ellipse cx="122" cy="158" rx="95" ry="7" fill="#bbf7d0" opacity=".55"/><g style="animation:fgBob 2s infinite"><path d="M55 102L14 140Q42 153 74 144L95 102Z" fill="#0f766e" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/><path d="M57 129L53 146H69L71 131Z" fill="#f4549d" stroke="#0f172a" stroke-width="2"/><path d="M77 131L79 146H95L91 129Z" fill="#f4549d" stroke="#0f172a" stroke-width="2"/><path d="M47 143H71V157H44Q40 157 40 152Q40 143 47 143Z" fill="#fff" stroke="#0f172a" stroke-width="2.2"/><path d="M77 143H101Q108 143 108 152Q108 157 104 157H77Z" fill="#fff" stroke="#0f172a" stroke-width="2.2"/><path d="M53 102Q74 99 95 102L93 132Q74 137 55 132Z" fill="#f4549d" stroke="#0f172a" stroke-width="2.2"/><path d="M60 105Q74 103 88 105Q90 121 74 130Q58 121 60 105Z" fill="#fff"/><text x="74" y="120" text-anchor="middle" font-size="10" font-weight="900" fill="#0f766e" font-family="sans-serif">AI</text><circle cx="74" cy="102" r="4.5" fill="#22c55e" stroke="#0f172a" stroke-width="2"/><path d="M55 108Q42 115 51 124" fill="none" stroke="#f4549d" stroke-width="9" stroke-linecap="round"/><ellipse cx="56" cy="124" rx="7.5" ry="6.5" fill="#fff" stroke="#0f172a" stroke-width="2"/><ellipse cx="74" cy="75" rx="31" ry="26" fill="#ffd5bc" stroke="#0f172a" stroke-width="2.2"/><ellipse cx="52" cy="83" rx="6.2" ry="4.4" fill="#fb7185" opacity=".72"/><ellipse cx="96" cy="83" rx="6.2" ry="4.4" fill="#fb7185" opacity=".72"/>'+eyes+'<path d="M33 70C30 52 50 43 75 43C64 56 48 65 33 70Z" fill="#a3e635" stroke="#0f172a" stroke-width="2"/><path d="M75 42C95 38 112 47 110 64C101 65 93 61 86 55Z" fill="#0d9488" stroke="#0f172a" stroke-width="2"/><g transform="rotate(-7 73 32)"><path d="M41 22V38Q73 45 105 38V22Z" fill="#0891b2" stroke="#0f172a" stroke-width="2"/><ellipse cx="73" cy="22" rx="32" ry="9" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><text x="73" y="34" text-anchor="middle" font-size="7.4" font-weight="900" fill="#fff">AI-SMOKING HERO</text></g></g>'+act+'</svg>';
 }
+var _fgCtx=null;
+function unlockFireAudio(){
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(AC){
+      if(!_fgCtx) _fgCtx=new AC();
+      if(_fgCtx.state==='suspended') _fgCtx.resume();
+    }
+    if(window.speechSynthesis){ window.speechSynthesis.getVoices(); }
+  }catch(e){}
+}
+function playStepChime(s){
+  if(!FG.voice) return;
+  try{
+    unlockFireAudio();
+    if(!_fgCtx) return;
+    var freqs=[[523,659],[587,784],[659,880],[784,1046]][(s-1)%4]||[523,659];
+    freqs.forEach(function(f,i){
+      var osc=_fgCtx.createOscillator(), g=_fgCtx.createGain();
+      var t=_fgCtx.currentTime + i*0.11;
+      osc.type='sine'; osc.frequency.setValueAtTime(f,t);
+      g.gain.setValueAtTime(0.001,t);
+      g.gain.exponentialRampToValueAtTime(0.14,t+0.02);
+      g.gain.exponentialRampToValueAtTime(0.001,t+0.24);
+      osc.connect(g); g.connect(_fgCtx.destination);
+      osc.start(t); osc.stop(t+0.25);
+    });
+  }catch(e){}
+}
 function toggleFireGuide(){
   var b=document.getElementById('fmGuideBody'), a=document.getElementById('fmGuideArr');
   b.classList.toggle('hidden');
   var open=!b.classList.contains('hidden');
   a.textContent=open?'ซ่อน ▴':'ดูวิธีใช้ ▾';
-  if(open){ FG.elapsed=(FG.step-1)*4000; setFireGuideStep(FG.step); startFireGuideLoop(); }
+  if(open){
+    FG.voice=true;
+    var vb=document.getElementById('vdoVoiceBtn'); if(vb) vb.textContent='🔊';
+    unlockFireAudio();
+    FG.elapsed=(FG.step-1)*4000; setFireGuideStep(FG.step,true); startFireGuideLoop();
+  }
   else { clearInterval(FG.timer); FG.timer=null; if(window.speechSynthesis) window.speechSynthesis.cancel(); }
 }
 function toggleFireGuideAuto(){
@@ -998,16 +1026,22 @@ function toggleFireGuideAuto(){
 function toggleFireVoice(){
   FG.voice=!FG.voice;
   document.getElementById('vdoVoiceBtn').textContent=FG.voice?'🔊':'🔇';
-  if(FG.voice) speakFireStep(FG.step);
+  if(FG.voice){ unlockFireAudio(); speakFireStep(FG.step); }
   else if(window.speechSynthesis) window.speechSynthesis.cancel();
 }
 function speakFireStep(s){
-  if(!FG.voice || !window.speechSynthesis) return;
+  if(!FG.voice) return;
+  playStepChime(s);
+  if(!window.speechSynthesis) return;
   try{
     window.speechSynthesis.cancel();
+    if(window.speechSynthesis.paused) window.speechSynthesis.resume();
     var lines=['','ขั้นตอนที่ 1 ดึง ดึงสลักนิรภัยออกจากหัวถัง','ขั้นตอนที่ 2 ปลด ปลดสายฉีดเล็งไปที่ฐานไฟ','ขั้นตอนที่ 3 กด กดคันบีบด้านบนให้สุด','ขั้นตอนที่ 4 ส่าย ส่ายปลายสายไปมาจนไฟดับสนิท'];
     var u=new SpeechSynthesisUtterance(lines[s]);
-    u.lang='th-TH'; u.rate=1.0;
+    var voices=window.speechSynthesis.getVoices()||[];
+    var th=voices.filter(function(v){return (v.lang||'').toLowerCase().indexOf('th')===0;})[0];
+    if(th) u.voice=th;
+    u.lang='th-TH'; u.rate=1.0; u.volume=1.0;
     window.speechSynthesis.speak(u);
   }catch(e){}
 }

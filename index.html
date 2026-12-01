@@ -833,6 +833,7 @@ var FM_ITEMS=[
 ];
 function openFireMobile(targetExtId){
   show('vFire');
+  loadFireVoiceCache();
   document.getElementById('stPill').textContent='🧯 ตรวจถังดับเพลิง';
   loading(true,'กำลังโหลดข้อมูลถังดับเพลิง...');
   callApi('getFireExtPublic',{extId:targetExtId||''}).then(function(d){
@@ -1005,16 +1006,34 @@ function playStepChime(s){
     });
   }catch(e){}
 }
-var _fgTts=null;
+var _fgTts=null, _fgVoiceCache={}, _fgVoiceLoading=false;
+function loadFireVoiceCache(){
+  if(_fgVoiceLoading || Object.keys(_fgVoiceCache).length>=4) return;
+  _fgVoiceLoading=true;
+  try{
+    callApi('getFireVoices').then(function(res){
+      _fgVoiceLoading=false;
+      if(res && typeof res==='object'){
+        _fgVoiceCache=res;
+        if(FG.voice && !_fgTtsPlaying){ speakFireStep(FG.step); }
+      }
+    }).catch(function(){ _fgVoiceLoading=false; });
+  }catch(e){ _fgVoiceLoading=false; }
+}
+var _fgTtsPlaying=false;
 function getFgAudio(){
   if(!_fgTts){
     _fgTts=document.createElement('audio');
     _fgTts.setAttribute('playsinline','');
     _fgTts.setAttribute('referrerpolicy','no-referrer');
+    _fgTts.onplay=function(){ _fgTtsPlaying=true; };
+    _fgTts.onended=function(){ _fgTtsPlaying=false; };
+    _fgTts.onpause=function(){ _fgTtsPlaying=false; };
   }
   return _fgTts;
 }
 function stopFireAudio(){
+  _fgTtsPlaying=false;
   try{ if(_fgTts){ _fgTts.pause(); } }catch(e){}
   try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
 }
@@ -1027,6 +1046,7 @@ function toggleFireGuide(){
     FG.voice=true;
     var vb=document.getElementById('vdoVoiceBtn'); if(vb) vb.textContent='🔊';
     unlockFireAudio();
+    loadFireVoiceCache();
     FG.elapsed=(FG.step-1)*4000; setFireGuideStep(FG.step,true); startFireGuideLoop();
   }
   else { clearInterval(FG.timer); FG.timer=null; stopFireAudio(); }
@@ -1109,7 +1129,7 @@ function speakFireStep(s){
     var fellBack=false;
     var doFb=function(){ if(!fellBack){ fellBack=true; fallbackLocal(); } };
     a.onerror=doFb;
-    a.src='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=th&q='+encodeURIComponent(txt);
+    a.src=_fgVoiceCache[String(s)] || ('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=th&q='+encodeURIComponent(txt));
     a.preservesPitch=false; a.mozPreservesPitch=false; a.webkitPreservesPitch=false;
     a.playbackRate=1.24;
     var p=a.play();
